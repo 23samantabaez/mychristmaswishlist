@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creating a Wishlist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🎄</div>
+        <h1>My Christmas Wishlist</h1>
+    </header>
+
+        Nav with links to each person's wishlist. The active tab is highlighted. Each tab shows the person's name and the number of gifts in their list.
+
+    <nav class="tabs">
+        <a href="homepage.html" class="tab">Home</a>
+        <a href="creatinglist.html" class="tab">Create my Wishlist</a>
+        <a href="lists.html" class="tab">Everyone's Lists</a>
+    </nav>
+
+    <form id="giftForm">
+        <label for="giftName">Gift name:</label>
+        <input type="text" id="giftName" required>
+
+        <br><br>
+
+        <label for="giftLink">Gift link:</label>
+        <input type="url" id="giftLink">
+
+        <br><br>
+
+        <button type="submit">Add Gift</button>
+    </form>
+    
+</body>
+</html>
