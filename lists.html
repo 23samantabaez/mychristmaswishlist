@@ -4,9 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lists</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Christmas Wishlists</h1>
-    <p>Display all of user's lists</p>
+    <header class="siteheader">
+            <div class="logo">
+                <img src="images/ChristmasLogo.png" alt="Christmas Tree Logo">
+            </div>
+            <h1>My Christmas Wishlist</h1>
+    </header>
+    <nav class="tabs">
+        <a href="homepage.html">Home</a>
+        <a href="creatinglist.html">Create my Wishlist</a>
+        <a href="lists.html">Everyone's Lists</a>
+    </nav>
+    
+    <p class="welcome_message">See what everyone else is hoping for!</p>
+
+    <div class="people-wishlist-container">
+        <div>
+            <!-- Buttons for each person's wishlist will be dynamically generated here -->
+            <div class="user-list">Samanta Baez <button>See list</button></div> 
+        </div>
+        <div class="wishlist-items">
+            <!-- Selected person's wishlist items will be displayed here -->
+        </div>
+
+    </div>
+
 </body>
 </html>
