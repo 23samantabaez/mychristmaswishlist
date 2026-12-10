@@ -3,12 +3,12 @@
 :root {
     --primary-color: #213726;
     --secondary-color: #882024;
-    --accent1-color: #E7D0AE;
+    --accent1-color: #fef5e7;
     --accent2-color: #864521;
     --page: var(--primary-color);
-    --white: #fffdf9;
-    --tag: #f3e5cd;
-    --text: #213726;
+    --white: #ffffff;
+    --tag: var(--accent1-color);
+    --text: #000000;
 }
 
 * { box-sizing: border-box; }
@@ -25,8 +25,8 @@ body {
     color: var(--accent1-color);
     background-color: var(--page);
     background-image:
-        radial-gradient(circle, rgba(255,255,255,0.18) 3px, transparent 4px),
-        radial-gradient(circle, rgba(255,255,255,0.12) 2px, transparent 3px);
+        radial-gradient(circle, #fff 1.5px, transparent 2px),
+        radial-gradient(circle, #fff 1px, transparent 1.5px);
     background-size: 90px 90px, 60px 60px;
     background-position: 0 0, 30px 40px;
 }
@@ -107,7 +107,6 @@ button {
     border-radius: 999px;
     cursor: pointer;
 }
-button:hover { filter: brightness(1.1); }
 button[data-action="register"] { background: var(--primary-color); }
 
 a:focus-visible,
@@ -145,7 +144,7 @@ p:empty { display: none; }
 #wishlistItems img { display: block; max-width: 140px; border-radius: 12px; }
 #wishlistItems a { color: var(--primary-color); font-weight: 700; }
 #wishlistItems button { margin: 10px 6px 0 0; padding: 6px 14px; font-size: 0.9rem; }
-#wishlistItems .purchased { background: #dde3d3; border-color: var(--primary-color); }
+#wishlistItems .purchased { background: var(--white); border-color: var(--primary-color); }
 
 @media (max-width: 600px) {
     .people-wishlist-container { grid-template-columns: 1fr; }
