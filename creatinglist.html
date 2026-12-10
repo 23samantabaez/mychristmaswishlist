@@ -22,17 +22,14 @@
     </nav>
 
     <form id="giftForm">
-        <label for="giftName">Gift name:</label>
-        <input type="text" id="giftName" required>
-
-        <br><br>
-
-        <label for="giftLink">Gift link:</label>
-        <input type="url" id="giftLink">
-
-        <br><br>
-
-        <button type="submit">Add Gift</button>
+        <div id="giftRows">
+            <div class="gift-row">
+                <label>Gift name: <input type="text" class="giftName"></label>
+                <label>Gift link: <input type="url" class="giftLink"></label>
+            </div>
+        </div>
+        <button type="button" id="addRowButton">+ Another Gift</button>
+        <button type="submit">Save Gifts</button>
     </form>
 
     <p id="formMessage"></p>
