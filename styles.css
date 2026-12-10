@@ -1,108 +1,155 @@
-/* Mobile first */
-@media (max-width: 600px) {
-  header {
-    align-items: flex-start;
-    gap: 12px;
-    padding: 0 15px;
-  }
-
-  .logo {
-    width: 55px;
-    height: 55px;
-    font-size: 28px;
-  }
-
-  header h1 {
-    font-size: 30px;
-  }
-
-  header p {
-    font-size: 14px;
-  }
-
-  .tabs {
-    justify-content: flex-start;
-  }
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+:root {
+    --primary-color: #213726;
+    --secondary-color: #882024;
+    --accent1-color: #E7D0AE;
+    --accent2-color: #864521;
+    --page: #f5ead8;
+    --white: #fffdf9;
 }
 
-/* Page background */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* Page and falling-snow dots */
 body {
-  margin: 20px;
-  background-color: #f8f8f5;
-  color: #1d2924;
-  font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    font-family: "Nunito", system-ui, sans-serif;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--text);
+    background-color: var(--page);
+    background-image:
+        radial-gradient(circle, #fff 3px, transparent 4px),
+        radial-gradient(circle, #fff 2px, transparent 3px);
+    background-size: 90px 90px, 60px 60px;
+    background-position: 0 0, 30px 40px;
 }
 
-/* Header layout */
-header {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  max-width: 1150px;
-  margin: 20px auto 35px;
-  padding: 0 25px;
+/* Candy cane trim */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 12px;
+    background: repeating-linear-gradient(45deg,
+        var(--secondary-color) 0 12px, var(--white) 12px 24px);
+    z-index: 10;
 }
 
-/* Green Christmas tree box */
-.logo img{
-  display: flex;
-  justify-content: center;
-  width: 70px;
-  height: 70px;
-  border-radius: 15px;
+h1, h2 {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    line-height: 1.2;
 }
+h1 { margin: 8px 0 20px; font-size: clamp(2rem, 6vw, 3rem); color: var(--secondary-color); }
+h2 { margin-top: 0; color: var(--accent2-color); }
 
-/* Main title */
-header h1 {
-  margin: 0;
-  color: #1d2924;
-  font-family: Arial, sans-serif;
-  font-size: 36px;
-}
+.logo img { width: 90px; height: auto; }
 
-/* Optional subtitle */
-header p {
-  margin: 4px 0 0;
-  color: #777;
-  font-size: 18px;
-}
-
-/* Navigation tabs */
+/* Navigation */
 .tabs {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    max-width: 1150px;
-    margin: 0 auto 30px;
-    padding: 0 20px;
+    gap: 10px;
+    margin-bottom: 28px;
 }
-
 .tabs a {
-    padding: 14px 26px;
-    border: 1px solid #ddd;
-    border-radius: 30px;
-    color: #666;
-    background-color: white;
-    font-size: 18px;
-    font-weight: bold;
+    padding: 8px 18px;
+    border: 2px solid var(--primary-color);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--primary-color);
+    font-weight: 700;
     text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
+.tabs a:hover { background: var(--tag); }
+.tabs a[aria-current="page"] { background: var(--primary-color); color: var(--white); }
 
-.tabs a:hover,
-.tabs a.active {
-    color: white;
-    background-color: #176b52;
-    border-color: #176b52;
+.welcome_message { max-width: 520px; margin: 0 auto 28px; font-size: 1.1rem; }
+
+/* Cards */
+#authSection,
+#giftForm,
+#peopleList,
+.wishlist-items {
+    padding: 28px;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--accent1-color);
 }
+#authSection,
+#giftForm { max-width: 440px; margin: 0 auto; }
 
-/*Everyone's List Page*/
+/* Forms */
+label { display: block; margin: 12px 0 4px; text-align: left; font-weight: 700; }
+input {
+    width: 100%;
+    padding: 10px 16px;
+    font: inherit;
+    border: 2px solid var(--accent1-color);
+    border-radius: 14px;
+    background: #fff;
+}
+input:focus { border-color: var(--primary-color); }
+#giftForm br { display: none; }
 
-.people-wishlist-container{
-    margin: 0 200px;
-    padding: 20px;
-    background-color: #176b52;
-    border-radius: 10px;
-    text-align: center;
+/* Buttons */
+button {
+    margin: 16px 4px 0;
+    padding: 10px 22px;
+    font: 600 1rem "Fredoka", sans-serif;
+    color: var(--white);
+    background: var(--secondary-color);
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #561215;
+    cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #561215; }
+button[data-action="register"] { background: var(--primary-color); box-shadow: 0 4px 0 #0f1c12; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible { outline: 3px solid var(--accent2-color); outline-offset: 2px; }
+
+p:empty { display: none; }
+#authMessage, #formMessage { color: var(--secondary-color); font-weight: 700; }
+
+/* Everyone's lists page */
+#addPersonButton { margin: 0 0 24px; }
+
+.people-wishlist-container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    align-items: start;
+    text-align: left;
+}
+#peopleList { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+#peopleList:empty { display: none; }
+#peopleList:empty + .wishlist-items { grid-column: 1 / -1; }
+#peopleList button { width: 100%; margin: 0; }
+
+/* Gift tags (items added by wishlist.js) */
+#wishlistItems > * {
+    margin: 0 0 14px;
+    padding: 14px 18px;
+    list-style: none;
+    background: var(--tag);
+    border: 2px dashed var(--accent2-color);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+#wishlistItems img { display: block; max-width: 140px; border-radius: 12px; }
+#wishlistItems a { color: var(--primary-color); font-weight: 700; }
+#wishlistItems button { margin: 10px 6px 0 0; padding: 6px 14px; font-size: 0.9rem; }
+#wishlistItems .purchased { background: #dde3d3; border-color: var(--primary-color); }
+
+@media (max-width: 600px) {
+    .people-wishlist-container { grid-template-columns: 1fr; }
+    #authSection, #giftForm, .wishlist-items { padding: 20px; }
 }

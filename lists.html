@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lists</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="wishlist.js" defer></script>
+
 </head>
 <body>
     <header class="siteheader">
@@ -21,15 +23,19 @@
     
     <p class="welcome_message">See what everyone else is hoping for!</p>
 
+    <button id="addPersonButton">Add a Person</button>
+
     <div class="people-wishlist-container">
-        <div>
-            <!-- Buttons for each person's wishlist will be dynamically generated here -->
-            <div class="user-list">Samanta Baez <button>See list</button></div> 
-        </div>
-        <div class="wishlist-items">
-            <!-- Selected person's wishlist items will be displayed here -->
+        <div id="peopleList">
+            <!-- People will appear here -->
         </div>
 
+        <div class="wishlist-items">
+            <h2 id="selectedPersonHeading">Select a person</h2>
+            <div id="wishlistItems">
+                <!-- Wishlist items will appear here -->
+            </div>
+        </div>
     </div>
 
 </body>

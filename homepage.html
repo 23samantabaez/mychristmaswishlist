@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Christmas Wishlist</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="wishlist.js" defer></script>
 </head>
     <body>
     <main class="page">
@@ -18,11 +19,30 @@
             <nav class="tabs">
                 <a href="homepage.html">Home</a>
                 <a href="creatinglist.html">Create my Wishlist</a>
-                <a href="lists.html">Everyone'<s></s> Lists</a>
+                <a href="lists.html">Everyone's Lists</a>
             </nav>
         </header>
 
         <p class="welcome_message">Welcome to your Christmas Wishlist! Write down what you’d love this year, then see what everyone else is hoping for.</p>
+
+        <section id="authSection">
+            <h2>Login or Create Account</h2>
+
+            <form id="authForm">
+                <label for="authName">Name:</label>
+                <input type="text" id="authName" required>
+
+                <label for="authPin">PIN:</label>
+                <input type="password" id="authPin" required>
+
+                <button type="submit" data-action="login">Log In</button>
+                <button type="submit" data-action="register">Create Account</button>
+            </form>
+
+            <p id="authMessage"></p>
+            <p id="loggedInMessage"></p>
+            <button id="logoutButton">Log Out</button>
+        </section>
 
     </main>
     </body>

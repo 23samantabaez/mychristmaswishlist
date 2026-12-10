@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creating a Wishlist</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="wishlist.js" defer></script>
 </head>
 <body>
     <header>
@@ -13,8 +14,6 @@
             </div>
         <h1>My Christmas Wishlist</h1>
     </header>
-
-        Nav with links to each person's wishlist. The active tab is highlighted. Each tab shows the person's name and the number of gifts in their list.
 
     <nav class="tabs">
         <a href="homepage.html" class="tab">Home</a>
@@ -35,6 +34,9 @@
 
         <button type="submit">Add Gift</button>
     </form>
+
+    <p id="formMessage"></p>
+    <p id="currentUserMessage"></p>
     
 </body>
 </html>
