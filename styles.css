@@ -6,7 +6,7 @@
     --accent1-color: #fef5e7;
     --accent2-color: #864521;
     --page: var(--primary-color);
-    --white: #ffffff;
+    --white: #f6f5f0;
     --tag: var(--accent1-color);
     --text: #000000;
 }
@@ -46,10 +46,32 @@ h1, h2 {
     font-family: "Cormorant Garamond", Georgia, serif;
     line-height: 1.2;
 }
-h1 { margin: 8px 0 20px; font-size: clamp(3rem, 10vw, 5rem); color: var(--secondary-color); }
-h2 { margin-top: 0; font-size: 1.9rem; color: var(--accent2-color); }
+h1 
+{ 
+    margin: 8px 0 20px; 
+    font-size: clamp(3rem, 10vw, 5rem); 
+    color: var(--secondary-color); 
+}
+h2 { 
+    margin-top: 0; 
+    font-size: 1.9rem; 
+    color: var(--accent2-color); 
+}
 
-.logo img { width: 90px; height: auto; border-radius: 20px; }
+.logo img { 
+    width: 90px; 
+    height: auto; 
+    border-radius: 20px; 
+}
+
+
+button, input, select, textarea { 
+    font-family: "Open Sans", sans-serif; 
+}
+
+h3, h4 { 
+    font-family: "Cormorant Garamond", Georgia, serif; 
+}
 
 /* Navigation */
 .tabs {
@@ -70,6 +92,10 @@ h2 { margin-top: 0; font-size: 1.9rem; color: var(--accent2-color); }
 }
 
 .welcome_message { max-width: 520px; margin: 0 auto 28px; font-size: 1.1rem; }
+
+
+.logo { position: absolute; top: 28px; left: 24px; }
+@media (max-width: 1040px) { body { padding-top: 140px; } }
 
 /* Cards */
 #authSection,
@@ -159,18 +185,4 @@ h1 { color: var(--accent1-color); }
 .tabs a:focus-visible { outline-color: var(--white); }
 #addPersonButton { color: var(--primary-color); background: var(--accent1-color); }
 
-/* Only two fonts: Cormorant Garamond for headings, Open Sans for everything else */
-button, input, select, textarea { font-family: "Open Sans", sans-serif; }
-h3, h4 { font-family: "Cormorant Garamond", Georgia, serif; }
 
-/* Logo in the top left corner */
-.logo { position: absolute; top: 28px; left: 24px; }
-@media (max-width: 1040px) { body { padding-top: 140px; } }
-
-/* Hovered and current tab: white button, red letters */
-.tabs a:hover,
-.tabs a[aria-current="page"] {
-    background: #fff;
-    border-color: #fff;
-    color: var(--secondary-color);
-}

@@ -355,6 +355,51 @@ if (peopleList) {
 }
 
 /* -------------------------
+   ADD A PERSON
+-------------------------- */
+
+const addPersonButton = document.querySelector("#addPersonButton");
+
+if (addPersonButton) {
+    addPersonButton.addEventListener("click", function () {
+        const personName = prompt("Enter the person's name:");
+
+        if (!personName || !personName.trim()) {
+            return;
+        }
+
+        const cleanPersonName = personName.trim();
+
+        if (wishlistData.users[cleanPersonName]) {
+            alert("That person already exists.");
+            return;
+        }
+
+        const personPin = prompt(
+            `Create a PIN for ${cleanPersonName}:`
+        );
+
+        if (!personPin || !personPin.trim()) {
+            alert("A PIN is required.");
+            return;
+        }
+
+        wishlistData.users[cleanPersonName] = {
+            pin: personPin.trim(),
+            gifts: []
+        };
+
+        wishlistData.selectedUser = cleanPersonName;
+
+        saveData();
+        displayPeople();
+        displayWishlist();
+
+        alert(`${cleanPersonName} was added successfully.`);
+    });
+}
+
+/* -------------------------
    PREVENT UNSAFE HTML
 -------------------------- */
 
