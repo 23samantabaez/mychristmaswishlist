@@ -131,49 +131,48 @@ updateLoginDisplay();
 const giftForm = document.querySelector("#giftForm");
 
 if (giftForm) {
-    const currentUserMessage = document.querySelector("#currentUserMessage");
+    const rows = document.querySelector("#giftRows");
+    const message = document.querySelector("#formMessage");
 
-    if (isLoggedIn()) {
-        currentUserMessage.textContent =
-            `You are adding gifts to ${currentUser}'s wishlist.`;
-    } else {
-        currentUserMessage.textContent =
-            "Please log in before adding gifts.";
-    }
+    document.querySelector("#currentUserMessage").textContent = isLoggedIn()
+        ? `You are adding gifts to ${currentUser}'s wishlist.`
+        : "Please log in before adding gifts.";
+
+    document.querySelector("#addRowButton").addEventListener("click", function () {
+        const row = rows.firstElementChild.cloneNode(true);
+        row.querySelectorAll("input").forEach(input => input.value = "");
+        rows.appendChild(row);
+        row.querySelector("input").focus();
+    });
 
     giftForm.addEventListener("submit", function (event) {
         event.preventDefault();
-
-        const message = document.querySelector("#formMessage");
 
         if (!isLoggedIn()) {
             message.textContent = "You must be logged in first.";
             return;
         }
 
-        const giftName = document.querySelector("#giftName").value.trim();
-        const giftLink = document.querySelector("#giftLink").value.trim();
+        const entries = [...rows.children].map(row => ({
+            name: row.querySelector(".giftName").value.trim(),
+            link: row.querySelector(".giftLink").value.trim()
+        })).filter(gift => gift.name || gift.link);
 
-        if (!giftName) {
-            message.textContent = "Please enter a gift name.";
+        if (entries.length === 0 || entries.some(gift => !gift.name)) {
+            message.textContent = "Please give each gift a name.";
             return;
         }
 
-        const newGift = {
-            id: Date.now(),
-            name: giftName,
-            link: giftLink,
-            purchased: false
-        };
-
-        wishlistData.users[currentUser].gifts.push(newGift);
-
+        entries.forEach((gift, i) => {
+            wishlistData.users[currentUser].gifts.push({
+                id: Date.now() + i, ...gift, purchased: false
+            });
+        });
         saveData();
 
-        message.textContent = `${giftName} was added to your wishlist.`;
-
-        document.querySelector("#giftName").value = "";
-        document.querySelector("#giftLink").value = "";
+        giftForm.reset();
+        while (rows.children.length > 1) rows.lastElementChild.remove();
+        message.textContent = `Gifts added: ${entries.length}`;
     });
 }
 
