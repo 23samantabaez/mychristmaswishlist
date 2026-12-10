@@ -410,3 +410,15 @@ function escapeHTML(value) {
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#039;");
 }
+
+/* Keep every open page up to date */
+function refreshData() {
+    wishlistData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || wishlistData;
+    currentUser = localStorage.getItem(CURRENT_USER_KEY);
+    updateLoginDisplay();
+    displayPeople();
+    displayWishlist();
+}
+
+window.addEventListener("pageshow", refreshData);
+window.addEventListener("storage", refreshData);
