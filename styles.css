@@ -1,11 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap");
+
 :root {
     --primary-color: #213726;
     --secondary-color: #882024;
     --accent1-color: #E7D0AE;
     --accent2-color: #864521;
-    --page: #f5ead8;
+    --page: var(--primary-color);
     --white: #fffdf9;
+    --tag: #f3e5cd;
+    --text: #213726;
 }
 
 * { box-sizing: border-box; }
@@ -16,14 +19,14 @@ body {
     max-width: 800px;
     margin: 0 auto;
     padding: 40px 20px 60px;
-    font-family: "Nunito", system-ui, sans-serif;
+    font-family: "Open Sans", system-ui, sans-serif;
     line-height: 1.6;
     text-align: center;
-    color: var(--text);
+    color: var(--accent1-color);
     background-color: var(--page);
     background-image:
-        radial-gradient(circle, #fff 3px, transparent 4px),
-        radial-gradient(circle, #fff 2px, transparent 3px);
+        radial-gradient(circle, rgba(255,255,255,0.18) 3px, transparent 4px),
+        radial-gradient(circle, rgba(255,255,255,0.12) 2px, transparent 3px);
     background-size: 90px 90px, 60px 60px;
     background-position: 0 0, 30px 40px;
 }
@@ -40,13 +43,13 @@ body::before {
 }
 
 h1, h2 {
-    font-family: "Fredoka", "Nunito", sans-serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
     line-height: 1.2;
 }
-h1 { margin: 8px 0 20px; font-size: clamp(2rem, 6vw, 3rem); color: var(--secondary-color); }
-h2 { margin-top: 0; color: var(--accent2-color); }
+h1 { margin: 8px 0 20px; font-size: clamp(3rem, 10vw, 5rem); color: var(--secondary-color); }
+h2 { margin-top: 0; font-size: 1.9rem; color: var(--accent2-color); }
 
-.logo img { width: 90px; height: auto; }
+.logo img { width: 90px; height: auto; border-radius: 20px; }
 
 /* Navigation */
 .tabs {
@@ -65,8 +68,6 @@ h2 { margin-top: 0; color: var(--accent2-color); }
     font-weight: 700;
     text-decoration: none;
 }
-.tabs a:hover { background: var(--tag); }
-.tabs a[aria-current="page"] { background: var(--primary-color); color: var(--white); }
 
 .welcome_message { max-width: 520px; margin: 0 auto 28px; font-size: 1.1rem; }
 
@@ -78,7 +79,6 @@ h2 { margin-top: 0; color: var(--accent2-color); }
     padding: 28px;
     background: var(--white);
     border-radius: 24px;
-    box-shadow: 0 6px 0 var(--accent1-color);
 }
 #authSection,
 #giftForm { max-width: 440px; margin: 0 auto; }
@@ -100,17 +100,15 @@ input:focus { border-color: var(--primary-color); }
 button {
     margin: 16px 4px 0;
     padding: 10px 22px;
-    font: 600 1rem "Fredoka", sans-serif;
+    font: 600 1rem "Open Sans", sans-serif;
     color: var(--white);
     background: var(--secondary-color);
     border: none;
     border-radius: 999px;
-    box-shadow: 0 4px 0 #561215;
     cursor: pointer;
 }
 button:hover { filter: brightness(1.1); }
-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #561215; }
-button[data-action="register"] { background: var(--primary-color); box-shadow: 0 4px 0 #0f1c12; }
+button[data-action="register"] { background: var(--primary-color); }
 
 a:focus-visible,
 button:focus-visible,
@@ -152,4 +150,28 @@ p:empty { display: none; }
 @media (max-width: 600px) {
     .people-wishlist-container { grid-template-columns: 1fr; }
     #authSection, #giftForm, .wishlist-items { padding: 20px; }
+}
+
+/* Colors for the green background */
+h1 { color: var(--accent1-color); }
+#authSection, #giftForm, #peopleList, .wishlist-items { color: var(--text); }
+#formMessage { color: var(--accent1-color); }
+.tabs a { background: transparent; border-color: var(--accent1-color); color: var(--accent1-color); }
+.tabs a:focus-visible { outline-color: var(--white); }
+#addPersonButton { color: var(--primary-color); background: var(--accent1-color); }
+
+/* Only two fonts: Cormorant Garamond for headings, Open Sans for everything else */
+button, input, select, textarea { font-family: "Open Sans", sans-serif; }
+h3, h4 { font-family: "Cormorant Garamond", Georgia, serif; }
+
+/* Logo in the top left corner */
+.logo { position: absolute; top: 28px; left: 24px; }
+@media (max-width: 1040px) { body { padding-top: 140px; } }
+
+/* Hovered and current tab: white button, red letters */
+.tabs a:hover,
+.tabs a[aria-current="page"] {
+    background: #fff;
+    border-color: #fff;
+    color: var(--secondary-color);
 }
